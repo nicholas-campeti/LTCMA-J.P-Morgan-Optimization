@@ -1,0 +1,53 @@
+# Parameters of a run. Paths are relative to the folder that contains config/.
+paths:
+  ltcma_dir: data/raw/ltcma            # {year}_matrix_correlation.xlsx
+  prices_dir: data/raw/prices          # {TICKER}_daily_ibkr.csv
+  proxies: config/proxies.csv
+  universe: config/universe.yaml
+  cache_dir: data/cache
+  outputs: outputs
+
+years: [2020, 2021, 2022, 2023, 2024, 2025, 2026]
+
+ltcma:
+  sheet: Matrix
+  first_data_row: 3        # Excel row of the first asset
+  name_col: B
+  return_col: C            # must be the ARITHMETIC expected return
+  vol_col: D
+  corr_start_col: H
+  psd_eps: 1.0e-8          # minimum eigenvalue of the repaired correlation matrix
+
+optimization:
+  weight_min: 0.0
+  weight_max: 0.15
+  max_short: 0.0           # max total short exposure (positive number)
+  n_points: 100
+  n_simulations: 1000
+  tau: 1.0                 # uncertainty on expected returns: mu_sim ~ N(mu, tau * Sigma)
+  seed: 42
+  solver: CLARABEL
+  n_jobs: -1               # joblib workers for the Monte Carlo (-1 = all cores)
+  max_failure_rate: 0.01   # abort if more than 1% of the simulations fail
+
+rates:
+  source: ecb              # ecb (no key needed) | fred (needs FRED_API_KEY in .env)
+  fred_series: ECBESTRVOLWGTTRMDMNRT
+  ecb_series: EST/B.EU000A2X2A25.WT
+  cache_max_age_days: 1
+
+rebalance:
+  month: 12                # decision / annual rebalance date: 1 December of T-1
+  day: 1
+  threshold: 0.03          # absolute deviation that triggers a rebalance
+  transaction_cost_bps: 0  # cost charged on turnover (0 = gross results)
+  initial_capital: 100.0
+
+metrics:
+  benchmark_ticker: IWDE
+  start_date: 2019-12-01
+  end_date: 2026-08-01
+  s0: 100
+  rolling_window_sharpe: 63
+  rolling_window_beta: 63
+  expanding_min_periods: 21

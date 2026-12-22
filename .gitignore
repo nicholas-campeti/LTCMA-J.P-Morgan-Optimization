@@ -1,0 +1,40 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# licensed data and real results: only the folders and the configuration are published
+real_data/data/**
+!real_data/data/**/
+!real_data/data/**/.gitkeep
+real_data/outputs/
+
+# rebuilt by "python -m ltcma demo"
+demo/
+
+# never, wherever they are
+*.pdf
+*.xls
+*.xlsx
+*.parquet
+*.pkl
+*_ibkr.csv
+outputs/
+/data/
+
+# internal notes
+docs/VALUTAZIONE_REVISIONE.md
+
+# python and editors
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

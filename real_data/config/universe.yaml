@@ -1,0 +1,67 @@
+# Investable universe.
+#
+# 1. structural_exclusions: asset classes NEVER optimised, in any year.
+#    Names that do not appear in a given LTCMA edition are simply ignored,
+#    so one list covers every year (LTCMA renames classes over time).
+#
+# 2. Availability exclusions are NOT written here: for year T an asset class is
+#    excluded when its ETF proxy has no price at the decision date (1 Dec T-1).
+#    See ltcma.data.universe.
+
+structural_exclusions:
+  - reason: "Not an allocation choice / not investable"
+    assets:
+      - Euro Cash
+      - Euro Inflation
+  - reason: "Currency duplicate: the EUR-hedged (or unhedged) twin is in the universe"
+    assets:
+      - U.S. Large Cap
+      - UK Large Cap
+      - Japanese Equity
+      - World Government Bonds
+  - reason: "No UCITS ETF proxy meeting the selection criteria"
+    assets:
+      - U.S. Leveraged Loans hedged
+      - World ex-Euro Government Bonds hedged
+      - World ex-Euro Government Bonds
+      - Emerging Markets Corporate Bonds hedged
+      - AC World ex-EMU Equity
+      - Global Credit Sensitive Convertible hedged
+  - reason: "Private real assets: illiquid, no daily-priced proxy"
+    assets:
+      - U.S. Core Real Estate
+      - European Core Real Estate
+      - European Value-Added Real Estate
+      - European ex-UK Core Real Estate
+      - European ex-UK Value-Added Real Estate
+      - Asia Pacific Core Real Estate
+      - Commercial Mortgage Loans
+      - Global Core Transport
+      - Global Timberland
+  - reason: "Listed real estate: excluded by choice"
+    assets:
+      - Global REITs
+      - U.S. REITs
+      - Global ex-U.S. REITs
+  - reason: "Private credit / venture / hedge funds: illiquid, no UCITS ETF"
+    assets:
+      - Venture Capital
+      - Direct Lending
+      - Mezzanine Debt
+      - Diversified Hedge Funds hedged
+      - Event Driven Hedge Funds hedged
+      - Long Bias Hedge Funds hedged
+      - Relative Value Hedge Funds hedged
+      - Macro Hedge Funds hedged
+
+# Optional: Excel row of the last asset per edition. When present the loader
+# checks it against the auto-detected value (first empty cell in the name
+# column) and stops if they differ.
+excel_last_row:
+  2020: 53
+  2021: 55
+  2022: 55
+  2023: 57
+  2024: 58
+  2025: 58
+  2026: 58
